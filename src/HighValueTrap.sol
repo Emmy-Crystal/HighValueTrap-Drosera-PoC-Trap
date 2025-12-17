@@ -5,23 +5,20 @@ import {ITrap} from "drosera-contracts/interfaces/ITrap.sol";
 
 contract HighValueTrap is ITrap {
     uint256 public constant MAX_VALUE = 100;
-    uint256 public lastValue;
 
-    // This one MUST override (exists in the interface)
-    function collect() external view override returns (bytes memory) {
-        return abi.encode(lastValue);
+    // Stateless: Drosera just samples, probe provides the value
+    function collect() external pure override returns (bytes memory) {
+        return "";
     }
 
-    // This one MAY NOT exist in your interface → DO NOT override
-    function collect(bytes calldata data) external {
-        uint256 value = abi.decode(data, (uint256));
-        lastValue = value;
-    }
-
-    // This one MUST override (exists in the interface)
     function shouldRespond(
         bytes[] calldata data
     ) external pure override returns (bool, bytes memory) {
+        // Planner-safety guards
+        if (data.length == 0 || data[0].length == 0) {
+            return (false, "");
+        }
+
         uint256 value = abi.decode(data[0], (uint256));
         bool triggered = value > MAX_VALUE;
 

@@ -1,15 +1,15 @@
-# Drosera config for deployment-only (no local node needed)
-rpc_url = "https://ethereum-hoodi-rpc.publicnode.com"
-drosera_rpc = "https://relay.hoodi.drosera.io"
+ethereum_rpc = "https://ethereum-hoodi-rpc.publicnode.com"
+drosera_rpc  = "https://relay.hoodi.drosera.io"
 eth_chain_id = 560048
 drosera_address = "0x91cB447BaFc6e0EA0F4Fe056F5a9b1F14bb06e5D"
 
-# HighValueTrap configuration
 [traps.high_value]
 path = "out/HighValueTrap.sol/HighValueTrap.json"
-response_contract = "0x25cB45204859fB06bccC5D7F301A8Ea590e2D2aF"  # deployed HighValueResponse
+response_contract = "0x2f4F372f4A0F8212fdA1fD3ba075B4C71aAE489c"
 response_function = "respondHighValue(uint256)"
 block_sample_size = 1
-cooldown_period_blocks = 0
+cooldown_period_blocks = 10
+min_number_of_operators = 1
+max_number_of_operators = 2
 private_trap = false
-whitelist = ["0x7d0df8d747767ca8a5b9d5cf06f049332fb08602"]  # your operator/deployer
+whitelist = ["0x7d0df8d747767ca8a5b9d5cf06f049332fb08602"]
