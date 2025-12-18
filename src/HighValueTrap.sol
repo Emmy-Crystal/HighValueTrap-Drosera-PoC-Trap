@@ -4,11 +4,13 @@ pragma solidity ^0.8.20;
 import {ITrap} from "drosera-contracts/interfaces/ITrap.sol";
 
 contract HighValueTrap is ITrap {
-    uint256 public constant MAX_VALUE = 100;
+    uint256 public constant MAX_VALUE = 100 gwei;
 
-    // Stateless: Drosera just samples, probe provides the value
-    function collect() external pure override returns (bytes memory) {
-        return "";
+    // Deterministic, stateless, vanilla Drosera-compatible
+    function collect() external view override returns (bytes memory) {
+        // Read on-chain metric directly
+        uint256 value = block.basefee;
+        return abi.encode(value);
     }
 
     function shouldRespond(
